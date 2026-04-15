@@ -1,4 +1,4 @@
-package com.yatish.booking.ui.theme
+package com.yatish.booking.presentation.theme
 
 import androidx.compose.ui.graphics.Color
 
