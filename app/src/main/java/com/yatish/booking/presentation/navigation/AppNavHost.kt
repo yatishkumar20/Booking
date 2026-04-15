@@ -5,7 +5,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.yatish.booking.presentation.composables.screen.HomeScreen
+import com.yatish.booking.presentation.screen.map.HomeScreen
 
 @Composable
 fun AppNavHost(
