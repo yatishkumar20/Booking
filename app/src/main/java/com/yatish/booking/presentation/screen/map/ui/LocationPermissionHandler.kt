@@ -1,4 +1,4 @@
-package com.yatish.booking.presentation.screen.map
+package com.yatish.booking.presentation.screen.map.ui
 
 import android.Manifest
 import android.content.pm.PackageManager
