@@ -1,4 +1,4 @@
-package com.yatish.booking.data.location
+package com.yatish.booking.data.repository.location
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -6,13 +6,23 @@ import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.tasks.CancellationTokenSource
-import com.yatish.booking.domain.location.LocationRepository
+import com.yatish.booking.data.remote.AqiService
+import com.yatish.booking.data.remote.ReverseGeocodeService
+import com.yatish.booking.data.remote.dto.aqi.toAqi
+import com.yatish.booking.data.remote.dto.geocoder.toGeoAddress
+import com.yatish.booking.di.network.AQIRetrofit
+import com.yatish.booking.di.network.ReverseGeocoderRetrofit
+import com.yatish.booking.domain.model.Aqi
+import com.yatish.booking.domain.model.GeoAddress
+import com.yatish.booking.domain.repository.LocationRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.tasks.await
 import javax.inject.Inject
 
 class LocationRepositoryImpl @Inject constructor(
-    @ApplicationContext private val context: Context
+    @ApplicationContext private val context: Context,
+    @AQIRetrofit private val aqiService: AqiService,
+    @ReverseGeocoderRetrofit private val geocodeService: ReverseGeocodeService,
 ) : LocationRepository {
 
     private val fusedClient = LocationServices.getFusedLocationProviderClient(context)
@@ -37,5 +47,13 @@ class LocationRepositoryImpl @Inject constructor(
         } catch (e: Exception) {
             Result.failure(e)
         }
+    }
+
+    override suspend fun getAddress(latLng: LatLng): GeoAddress {
+        return geocodeService.getAddress(latLng.latitude.toString(), latLng.longitude.toString()).toGeoAddress()
+    }
+
+    override suspend fun getAqi(latLng: LatLng): Aqi {
+        return aqiService.getAqi("geo:${latLng.latitude};${latLng.longitude}").toAqi()
     }
 }

@@ -1,7 +1,7 @@
 package com.yatish.booking.di.location
 
-import com.yatish.booking.data.location.LocationRepositoryImpl
-import com.yatish.booking.domain.location.LocationRepository
+import com.yatish.booking.data.repository.location.LocationRepositoryImpl
+import com.yatish.booking.domain.repository.LocationRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn

@@ -29,6 +29,8 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders["MAPS_API_KEY"] = localProperties.getProperty("MAPS_API_KEY") ?: ""
+        buildConfigField("String", "AQI_TOKEN", "\"${localProperties.getProperty("AQI_TOKEN")}\"")
+        buildConfigField("String", "GC_API_KEY", "\"${localProperties.getProperty("GC_API_KEY")}\"")
     }
 
     buildTypes {
@@ -47,6 +49,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
