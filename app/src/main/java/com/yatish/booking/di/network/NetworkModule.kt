@@ -1,8 +1,8 @@
 package com.yatish.booking.di.network
 
 import com.google.gson.GsonBuilder
-import com.yatish.booking.data.remote.AqiService
-import com.yatish.booking.data.remote.ReverseGeocodeService
+import com.yatish.booking.data.remote.location.AqiService
+import com.yatish.booking.data.remote.location.ReverseGeocodeService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

@@ -7,15 +7,15 @@ import com.google.android.gms.location.Priority
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.tasks.CancellationTokenSource
 import com.yatish.booking.data.extension.round
-import com.yatish.booking.data.remote.AqiService
-import com.yatish.booking.data.remote.ReverseGeocodeService
-import com.yatish.booking.data.remote.dto.aqi.toAqi
-import com.yatish.booking.data.remote.dto.geocoder.toGeoAddress
+import com.yatish.booking.data.remote.location.AqiService
+import com.yatish.booking.data.remote.location.ReverseGeocodeService
+import com.yatish.booking.data.remote.location.dto.aqi.toAqi
+import com.yatish.booking.data.remote.location.dto.geocoder.toGeoAddress
 import com.yatish.booking.di.network.AQIRetrofit
 import com.yatish.booking.di.network.ReverseGeocoderRetrofit
-import com.yatish.booking.domain.model.Aqi
-import com.yatish.booking.domain.model.GeoAddress
-import com.yatish.booking.domain.repository.LocationRepository
+import com.yatish.booking.domain.model.location.Aqi
+import com.yatish.booking.domain.model.location.GeoAddress
+import com.yatish.booking.domain.repository.location.LocationRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.tasks.await
 import javax.inject.Inject
@@ -50,11 +50,21 @@ class LocationRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun getAddress(latLng: LatLng): GeoAddress {
-        return geocodeService.getAddress(latLng.latitude.toString(), latLng.longitude.toString()).toGeoAddress()
+    override suspend fun getAddress(latLng: LatLng): Result<GeoAddress> {
+        return try {
+            val result = geocodeService.getAddress(latLng.latitude.toString(), latLng.longitude.toString()).toGeoAddress()
+            Result.success(result)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
     }
 
-    override suspend fun getAqi(latLng: LatLng): Aqi {
-        return aqiService.getAqi("geo:${latLng.latitude};${latLng.longitude}").toAqi()
+    override suspend fun getAqi(latLng: LatLng): Result<Aqi> {
+        return try {
+            val result  = aqiService.getAqi("geo:${latLng.latitude};${latLng.longitude}").toAqi()
+            Result.success(result)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
     }
 }

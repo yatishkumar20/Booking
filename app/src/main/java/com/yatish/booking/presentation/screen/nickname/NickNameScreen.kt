@@ -50,7 +50,11 @@ fun NickNameScreen(
     ) {
 
         // Display address and air quality
-        LocationItemComponent(label, address)
+        LocationItemComponent(
+            label = label,
+            name = address?.name,
+            airQuality = address?.airQuality?.toInt()
+        )
 
         Spacer(modifier = Modifier.weight(1f))
 

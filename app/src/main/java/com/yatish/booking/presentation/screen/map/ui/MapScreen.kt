@@ -64,6 +64,11 @@ fun MapScreen(
                     navController.currentBackStackEntry?.savedStateHandle?.set("address", effect.address)
                     navController.navigate(Screen.NickName.createRoute(effect.addressType.name))
                 }
+
+                is MapScreenEffects.NavigateToBookScreen -> {
+                    navController.currentBackStackEntry?.savedStateHandle?.set("book", effect.book)
+                    navController.navigate(Screen.Book.route)
+                }
             }
         }
     }

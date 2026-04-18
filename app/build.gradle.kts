@@ -35,12 +35,16 @@ android {
     }
 
     buildTypes {
+        debug {
+            buildConfigField("Boolean", "USE_STUBS", "true")
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            buildConfigField("Boolean", "USE_STUBS", "false")
         }
     }
     compileOptions {

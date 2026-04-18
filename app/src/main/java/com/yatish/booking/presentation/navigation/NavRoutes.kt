@@ -5,4 +5,6 @@ sealed class Screen(val route: String) {
     object NickName : Screen("nickname/{addressType}") {
         fun createRoute(addressType: String) = "nickname/$addressType"
     }
+
+    object Book : Screen("book")
 }

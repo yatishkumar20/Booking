@@ -3,9 +3,11 @@ package com.yatish.booking.presentation.screen.map.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.android.gms.maps.model.LatLng
-import com.yatish.booking.domain.location.usecase.GetAddressUseCase
-import com.yatish.booking.domain.location.usecase.GetAqiUseCase
-import com.yatish.booking.domain.location.usecase.GetCurrentLocationUseCase
+import com.yatish.booking.domain.model.book.BookParams
+import com.yatish.booking.domain.usecase.book.BookUseCase
+import com.yatish.booking.domain.usecase.location.GetAddressUseCase
+import com.yatish.booking.domain.usecase.location.GetAqiUseCase
+import com.yatish.booking.domain.usecase.location.GetCurrentLocationUseCase
 import com.yatish.booking.presentation.screen.map.effect.MapScreenEffects
 import com.yatish.booking.presentation.screen.map.intent.MapScreenIntent
 import com.yatish.booking.presentation.screen.map.state.Address
@@ -27,6 +29,7 @@ class MapViewModel @Inject constructor(
     private val getCurrentLocationUseCase: GetCurrentLocationUseCase,
     private val getAddressUseCase: GetAddressUseCase,
     private val getAqiUseCase: GetAqiUseCase,
+    private val bookUseCase: BookUseCase,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(MapUiState())
@@ -115,8 +118,8 @@ class MapViewModel @Inject constructor(
                 val address = async { getAddressUseCase(latLng) }
                 val aqi = async { getAqiUseCase(latLng) }
 
-                val addressResult = runCatching { address.await() }
-                val aqiResult = runCatching { aqi.await() }
+                val addressResult = address.await()
+                val aqiResult = aqi.await()
 
                 _uiState.update { state ->
                     state.copy(
@@ -131,7 +134,21 @@ class MapViewModel @Inject constructor(
     }
 
     private fun onBook() {
-
+        viewModelScope.launch {
+            bookUseCase(
+                BookParams(
+                    fromAddress = uiState.value.fromAddress,
+                    toAddress = uiState.value.toAddress)
+            ).onSuccess { book ->
+                _effect.emit(
+                    MapScreenEffects.NavigateToBookScreen(
+                        book = book
+                    )
+                )
+            }.onFailure {
+                // Not handled
+            }
+        }
     }
 
     private fun onAddressFieldClick(addressType: AddressType) {

@@ -1,0 +1,17 @@
+{
+  "a": {
+    "latitude": 36.564,
+    "longitude": 127.001,
+    "aqi": 30,
+    "name": "Bangalore north",
+    "nickName": "home"
+  },
+  "b": {
+    "latitude": 36.567,
+    "longitude": 127,
+    "aqi": 40,
+    "name": "Bangalore central",
+    "nickName": "office"
+  },
+  "price": 10000
+}
