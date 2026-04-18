@@ -20,12 +20,12 @@ data class GeoCoderDto(
 )
 
 fun GeoCoderDto.toGeoAddress(): GeoAddress {
-    val addressParts = listOfNotNull(
-        locality,
-        city,
-        principalSubdivision,
-        postcode,
-        countryName
-    )
-    return GeoAddress(buildString { appendLine(addressParts.joinToString(", ")) })
+
+    val address = localityInfo
+        .administrative
+        .sortedByDescending { it.order }
+        .take(2)
+        .sortedBy { it.order }.joinToString(",") { it.name }
+
+    return GeoAddress(address)
 }

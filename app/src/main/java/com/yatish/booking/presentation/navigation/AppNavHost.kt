@@ -2,10 +2,14 @@ package com.yatish.booking.presentation.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.yatish.booking.presentation.screen.map.state.AddressType
 import com.yatish.booking.presentation.screen.map.ui.MapScreen
+import com.yatish.booking.presentation.screen.nickname.NickNameScreen
 
 @Composable
 fun AppNavHost(
@@ -16,7 +20,19 @@ fun AppNavHost(
         startDestination = Screen.Home.route,
     ) {
         composable(Screen.Home.route) {
-            MapScreen()
+            MapScreen(navHostController)
+        }
+        composable(
+            route = Screen.NickName.route,
+            arguments = listOf(
+                navArgument("addressType") {type = NavType.StringType}
+            )
+        ) { backStackEntry ->
+            val addressType = backStackEntry.arguments?.getString("addressType") ?: AddressType.FROM.name
+            NickNameScreen(
+                navHostController = navHostController,
+                addressType = addressType,
+            )
         }
     }
 }

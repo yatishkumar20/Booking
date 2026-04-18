@@ -2,43 +2,71 @@ package com.yatish.booking.presentation.screen.map.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavController
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
-import com.google.maps.android.compose.GoogleMap
-import com.google.maps.android.compose.MapProperties
-import com.google.maps.android.compose.MapType
-import com.google.maps.android.compose.MapUiSettings
 import com.google.maps.android.compose.rememberCameraPositionState
-import com.google.maps.android.compose.rememberMarkerState
+import com.yatish.booking.presentation.navigation.Screen
+import com.yatish.booking.presentation.screen.map.effect.MapScreenEffects
 import com.yatish.booking.presentation.screen.map.intent.MapScreenIntent
-import com.yatish.booking.presentation.screen.map.ui.component.CustomMapMarker
+import com.yatish.booking.presentation.screen.map.state.Address
+import com.yatish.booking.presentation.screen.map.state.AddressType
+import com.yatish.booking.presentation.screen.map.ui.component.BottomSection
+import com.yatish.booking.presentation.screen.map.ui.component.GoogleMapSection
+import com.yatish.booking.presentation.screen.map.ui.component.HeaderSection
 import com.yatish.booking.presentation.screen.map.viewmodel.MapViewModel
 
 @Composable
 fun MapScreen(
+    navController: NavController,
     viewModel: MapViewModel = hiltViewModel()
 ) {
 
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    val nickName by navController.currentBackStackEntry?.savedStateHandle
+        ?.getStateFlow<String?>("nick_name", null)
+        ?.collectAsStateWithLifecycle()
+        ?: remember { mutableStateOf(null) }
+
+    val addressType by navController.currentBackStackEntry?.savedStateHandle
+        ?.getStateFlow<String?>("address_type", null)
+        ?.collectAsStateWithLifecycle()
+        ?: remember { mutableStateOf(null) }
+
+
+    LaunchedEffect(nickName, addressType) {
+        if (nickName != null && addressType != null) {
+
+            val addressType = AddressType.valueOf(addressType ?: AddressType.FROM.name)
+
+            viewModel.onIntent(MapScreenIntent.OnBackFromNickNameScreen(
+                addressType = addressType,
+                nickName = nickName ?: ""
+            ))
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        viewModel.effect.collect { effect ->
+            when(effect) {
+                is MapScreenEffects.NavigateToNickNameScreen -> {
+                    navController.currentBackStackEntry?.savedStateHandle?.set("address", effect.address)
+                    navController.navigate(Screen.NickName.createRoute(effect.addressType.name))
+                }
+            }
+        }
+    }
 
     LocationPermissionHandler(
         onDenied = { viewModel.onIntent(MapScreenIntent.OnPermissionDenied) },
@@ -51,22 +79,26 @@ fun MapScreen(
     }
 
     LaunchedEffect(uiState.currentLocation) {
-        uiState.currentLocation?.let { latLng ->
-            cameraPositionState.animate(
-                update = CameraUpdateFactory.newCameraPosition(
-                    CameraPosition.fromLatLngZoom(latLng, 15f)
-                ),
-                durationMs = 500
-            )
+        if (uiState.currentLocation != defaultPosition && uiState.fromAddress == Address()) {
+            uiState.currentLocation?.let { latLng ->
+                cameraPositionState.animate(
+                    update = CameraUpdateFactory.newCameraPosition(
+                        CameraPosition.fromLatLngZoom(latLng, 15f)
+                    ),
+                    durationMs = 800
+                )
+            }
         }
     }
 
     LaunchedEffect(cameraPositionState.isMoving) {
-        val center = cameraPositionState.position.target
-        if (cameraPositionState.isMoving) {
-            viewModel.onIntent(MapScreenIntent.OnMapDragging(center))
-        } else {
-            viewModel.onIntent(MapScreenIntent.OnMapIdle(center))
+        if (uiState.fromAddress == Address() || uiState.toAddress == Address()) {
+            val center = cameraPositionState.position.target
+            if (cameraPositionState.isMoving) {
+                viewModel.onIntent(MapScreenIntent.OnMapDragging(center))
+            } else {
+                viewModel.onIntent(MapScreenIntent.OnMapIdle(center))
+            }
         }
     }
 
@@ -75,44 +107,24 @@ fun MapScreen(
             .fillMaxSize()
             .statusBarsPadding()
     ) {
-        Text(
-            text = buildAnnotatedString {
-                withStyle(style = SpanStyle(color = Color.Gray, fontWeight = FontWeight.Bold)) {
-                    append("aqi  ")
-                }
-                withStyle(style = SpanStyle(color = Color.Black, fontWeight = FontWeight.Bold)) {
-                    append(uiState.airQuality)
-                }
-            },
-            modifier = Modifier
-                .padding(horizontal = 16.dp)
-                .height(32.dp)
-                .align(Alignment.End),
+        // Display air quality
+        HeaderSection(uiState.airQuality)
+
+        // Display google map
+        GoogleMapSection(
+            cameraPositionState = cameraPositionState,
+            fromAddress = uiState.fromAddress,
+            toAddress = uiState.toAddress,
+            currentLocation = uiState.currentLocation
         )
 
-        GoogleMap(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
-            cameraPositionState = cameraPositionState,
-            properties = MapProperties(
-                mapType = MapType.NORMAL,
-            ),
-            uiSettings = MapUiSettings(
-                zoomControlsEnabled = false,
-                myLocationButtonEnabled = false,
-            )
-        ) {
-            uiState.currentLocation?.let { latLng ->
+        // Display text field and button
+        BottomSection(
+            fromAddress = uiState.fromAddress,
+            toAddress = uiState.toAddress
+        ) { intent ->
+            viewModel.onIntent(intent)
 
-                val markerState = rememberMarkerState()
-
-                LaunchedEffect(latLng) {
-                    markerState.position = latLng
-                }
-
-                CustomMapMarker(markerState)
-            }
         }
     }
 }

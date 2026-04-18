@@ -6,6 +6,7 @@ import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.tasks.CancellationTokenSource
+import com.yatish.booking.data.extension.round
 import com.yatish.booking.data.remote.AqiService
 import com.yatish.booking.data.remote.ReverseGeocodeService
 import com.yatish.booking.data.remote.dto.aqi.toAqi
@@ -39,7 +40,7 @@ class LocationRepositoryImpl @Inject constructor(
             ).await()
 
             if (location != null) {
-                Result.success(LatLng(location.latitude, location.longitude))
+                Result.success(LatLng(location.latitude.round(5), location.longitude.round(5)))
             } else {
                 Result.failure(Exception("Location is null"))
             }
