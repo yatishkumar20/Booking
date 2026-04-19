@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 @Composable
 fun LocationItemComponent(
@@ -24,12 +25,18 @@ fun LocationItemComponent(
     Row(modifier = Modifier.fillMaxWidth()) {
         Text(
             text = label,
-            style = TextStyle(fontWeight = FontWeight.Bold),
+            style = TextStyle(
+                fontWeight = FontWeight.Bold,
+                fontSize = 24.sp,
+            ),
             modifier = Modifier.weight(0.1f)
         )
         Text(
             text = name ?: "NA",
-            style = TextStyle(fontWeight = FontWeight.Bold),
+            style = TextStyle(
+                fontWeight = FontWeight.Bold,
+                fontSize = 24.sp,
+            ),
             modifier = Modifier.weight(0.9f)
         )
     }
@@ -40,13 +47,19 @@ fun LocationItemComponent(
         Column(modifier = Modifier.weight(0.4f).padding(start = 32.dp)) {
             Text(
                 text = "aqi",
-                style = TextStyle(color = Color.Gray),
+                style = TextStyle(
+                    color = Color.Gray,
+                    fontSize = 18.sp,
+                ),
             )
             Spacer(Modifier.height(8.dp))
             nickname?.let {
                 Text(
                     text = "nickname",
-                    style = TextStyle(color = Color.Gray),
+                    style = TextStyle(
+                        color = Color.Gray,
+                        fontSize = 18.sp,
+                    ),
                 )
             }
         }
@@ -54,13 +67,19 @@ fun LocationItemComponent(
         Column(modifier = Modifier.weight(0.6f).padding(start = 32.dp)) {
             Text(
                 text = airQuality?.toString() ?: "0",
-                style = TextStyle(fontWeight = FontWeight.Bold),
+                style = TextStyle(
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 18.sp,
+                ),
             )
             Spacer(Modifier.height(8.dp))
             nickname?.let {
                 Text(
                     text = it,
-                    style = TextStyle(fontWeight = FontWeight.Bold),
+                    style = TextStyle(
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 18.sp,
+                    ),
                 )
             }
         }

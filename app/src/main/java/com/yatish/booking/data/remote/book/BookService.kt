@@ -12,7 +12,7 @@ interface BookService {
     @POST("/book")
     suspend fun bookRide(@Body request: BookRequest): BookResponseDto
 
-    @GET("/books")
+    @GET("/history")
     suspend fun getBooks(
         @Query("year") year: String,
         @Query("month") month: String,

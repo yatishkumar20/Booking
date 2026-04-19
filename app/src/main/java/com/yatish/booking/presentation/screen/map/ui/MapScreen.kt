@@ -129,7 +129,6 @@ fun MapScreen(
             toAddress = uiState.toAddress
         ) { intent ->
             viewModel.onIntent(intent)
-
         }
     }
 }

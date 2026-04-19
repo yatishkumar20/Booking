@@ -35,7 +35,7 @@ class StubInterceptor(private val context: Context): Interceptor {
 
     private fun resolveStub(url: String): Pair<String, Int> = when {
         url.contains("/book") -> "Book.json" to 200
-        url.contains("/books") -> "Books.json" to 200
+        url.contains("/history") -> "Books.json" to 200
         else -> "error.json" to 400
     }
 

@@ -7,4 +7,5 @@ sealed class Screen(val route: String) {
     }
 
     object Book : Screen("book")
+    object BookHistory : Screen("book history")
 }

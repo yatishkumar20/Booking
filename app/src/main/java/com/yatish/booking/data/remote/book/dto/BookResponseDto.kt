@@ -1,6 +1,7 @@
 package com.yatish.booking.data.remote.book.dto
 
 import com.yatish.booking.domain.model.book.Book
+import com.yatish.booking.domain.model.book.BookHistory
 import com.yatish.booking.domain.model.book.From
 import com.yatish.booking.domain.model.book.To
 
@@ -15,6 +16,14 @@ fun BookResponseDto.toBook(): Book {
         a = a.toDomainA(),
         b = b.toDomainB(),
         price = price,
+    )
+}
+
+fun List<BookResponseDto>.toBookHistory(): BookHistory {
+    return BookHistory(
+        books = this.map { it.toBook() },
+        totalCount = size,
+        totalPrice = this.sumOf { it.price }.toDouble()
     )
 }
 

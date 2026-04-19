@@ -8,6 +8,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.yatish.booking.presentation.screen.book.BookScreen
+import com.yatish.booking.presentation.screen.bookhistory.BookHistoryScreen
 import com.yatish.booking.presentation.screen.map.state.AddressType
 import com.yatish.booking.presentation.screen.map.ui.MapScreen
 import com.yatish.booking.presentation.screen.nickname.NickNameScreen
@@ -39,6 +40,11 @@ fun AppNavHost(
             route = Screen.Book.route,
         ) { backStackEntry ->
             BookScreen(navHostController = navHostController)
+        }
+        composable(
+            route = Screen.BookHistory.route,
+        ) {
+            BookHistoryScreen(navHostController = navHostController)
         }
     }
 }

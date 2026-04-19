@@ -19,8 +19,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.yatish.booking.domain.model.book.Book
+import com.yatish.booking.presentation.navigation.Screen
 import com.yatish.booking.presentation.screen.common.LocationItemComponent
 
 @Composable
@@ -62,14 +64,22 @@ fun BookScreen(navHostController: NavHostController) {
         Row(modifier = Modifier.fillMaxWidth()) {
             Text(
                 text = "price",
-                style = TextStyle(color = Color.Gray, fontWeight = FontWeight.Bold),
+                style = TextStyle(
+                    color = Color.Gray,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 24.sp,
+                ),
             )
 
             Spacer(modifier = Modifier.weight(1f))
 
             Text(
                 text = book?.price.toString(),
-                style = TextStyle(color = Color.Black, fontWeight = FontWeight.Bold),
+                style = TextStyle(
+                    color = Color.Black,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 24.sp,
+                ),
             )
         }
 
@@ -83,7 +93,7 @@ fun BookScreen(navHostController: NavHostController) {
                 containerColor = Color(0xFEFFC400)
             ),
             onClick = {
-
+                navHostController.navigate(Screen.BookHistory.route)
             }
         ) {
             Text(
