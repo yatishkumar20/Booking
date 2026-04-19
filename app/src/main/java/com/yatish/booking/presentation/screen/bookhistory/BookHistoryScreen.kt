@@ -60,17 +60,21 @@ fun BookHistoryScreen(
     ) {
 
         when(val state = uiState) {
-            is BookHistoryUiState.Loading -> { DisplayProgress() }
+            is BookHistoryUiState.Loading -> Unit
             is BookHistoryUiState.Success -> { DisplayBookingHistory(state.data) }
             is BookHistoryUiState.Error ->  { Text(state.message) }
         }
+    }
+
+    if (uiState is BookHistoryUiState.Loading) {
+        DisplayProgress()
     }
 }
 
 @Composable
 fun DisplayProgress() {
     Box(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
         CircularProgressIndicator()
