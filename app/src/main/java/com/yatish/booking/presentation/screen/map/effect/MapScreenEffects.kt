@@ -8,9 +8,9 @@ sealed interface MapScreenEffects {
     data class NavigateToNickNameScreen(
         val address: Address,
         val addressType: AddressType,
-    ): MapScreenEffects
+    ) : MapScreenEffects
 
     data class NavigateToBookScreen(
         val book: Book
-    ): MapScreenEffects
+    ) : MapScreenEffects
 }

@@ -7,6 +7,7 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import javax.inject.Singleton
@@ -17,17 +18,24 @@ class NetworkModule {
 
     @Provides
     @Singleton
+    @LocationHttpClient
+    fun provideOkHttpClient(): OkHttpClient = OkHttpClient.Builder().build()
+
+    @Provides
+    @Singleton
     @AQIRetrofit
-    fun provideAQIRetrofit(): AqiService = Retrofit.Builder().apply {
+    fun provideAQIRetrofit(@LocationHttpClient okHttpClient: OkHttpClient): AqiService = Retrofit.Builder().apply {
         baseUrl("https://api.waqi.info/")
+        client(okHttpClient)
         addConverterFactory(GsonConverterFactory.create(GsonBuilder().create()))
     }.build().create(AqiService::class.java)
 
     @Provides
     @Singleton
     @ReverseGeocoderRetrofit
-    fun provideReverseGeocoderRetrofit(): ReverseGeocodeService = Retrofit.Builder().apply {
+    fun provideReverseGeocoderRetrofit(@LocationHttpClient okHttpClient: OkHttpClient): ReverseGeocodeService = Retrofit.Builder().apply {
         baseUrl("https://api-bdc.net/data/")
+        client(okHttpClient)
         addConverterFactory(GsonConverterFactory.create(GsonBuilder().create()))
     }.build().create(ReverseGeocodeService::class.java)
 

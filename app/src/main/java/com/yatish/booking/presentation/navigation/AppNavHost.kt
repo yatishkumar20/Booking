@@ -27,10 +27,11 @@ fun AppNavHost(
         composable(
             route = Screen.NickName.route,
             arguments = listOf(
-                navArgument("addressType") {type = NavType.StringType}
+                navArgument("addressType") { type = NavType.StringType }
             )
         ) { backStackEntry ->
-            val addressType = backStackEntry.arguments?.getString("addressType") ?: AddressType.FROM.name
+            val addressType =
+                backStackEntry.arguments?.getString("addressType") ?: AddressType.FROM.name
             NickNameScreen(
                 navHostController = navHostController,
                 addressType = addressType,

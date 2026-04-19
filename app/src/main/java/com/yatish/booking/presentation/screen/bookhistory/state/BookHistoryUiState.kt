@@ -4,10 +4,11 @@ import com.yatish.booking.domain.model.book.Book
 
 
 sealed class BookHistoryUiState {
-    object Loading: BookHistoryUiState()
-    class Success(val data: HistoryData): BookHistoryUiState()
-    class Error(val message: String): BookHistoryUiState()
+    object Loading : BookHistoryUiState()
+    class Success(val data: HistoryData) : BookHistoryUiState()
+    class Error(val message: String) : BookHistoryUiState()
 }
+
 data class HistoryData(
     val books: List<Book> = emptyList(),
     val totalCount: Int = 0,

@@ -8,4 +8,4 @@ data class Book(
     val a: From,
     val b: To,
     val price: Int
-): Parcelable
+) : Parcelable

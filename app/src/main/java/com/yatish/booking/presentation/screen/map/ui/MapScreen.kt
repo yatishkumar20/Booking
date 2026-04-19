@@ -50,18 +50,23 @@ fun MapScreen(
 
             val addressType = AddressType.valueOf(addressType ?: AddressType.FROM.name)
 
-            viewModel.onIntent(MapScreenIntent.OnBackFromNickNameScreen(
-                addressType = addressType,
-                nickName = nickName ?: ""
-            ))
+            viewModel.onIntent(
+                MapScreenIntent.OnBackFromNickNameScreen(
+                    addressType = addressType,
+                    nickName = nickName ?: ""
+                )
+            )
         }
     }
 
     LaunchedEffect(Unit) {
         viewModel.effect.collect { effect ->
-            when(effect) {
+            when (effect) {
                 is MapScreenEffects.NavigateToNickNameScreen -> {
-                    navController.currentBackStackEntry?.savedStateHandle?.set("address", effect.address)
+                    navController.currentBackStackEntry?.savedStateHandle?.set(
+                        "address",
+                        effect.address
+                    )
                     navController.navigate(Screen.NickName.createRoute(effect.addressType.name))
                 }
 

@@ -44,7 +44,9 @@ fun LocationItemComponent(
     Spacer(Modifier.height(16.dp))
 
     Row(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.weight(0.4f).padding(start = 32.dp)) {
+        Column(modifier = Modifier
+            .weight(0.4f)
+            .padding(start = 32.dp)) {
             Text(
                 text = "aqi",
                 style = TextStyle(
@@ -64,7 +66,9 @@ fun LocationItemComponent(
             }
         }
 
-        Column(modifier = Modifier.weight(0.6f).padding(start = 32.dp)) {
+        Column(modifier = Modifier
+            .weight(0.6f)
+            .padding(start = 32.dp)) {
             Text(
                 text = airQuality?.toString() ?: "0",
                 style = TextStyle(

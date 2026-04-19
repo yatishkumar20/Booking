@@ -15,7 +15,7 @@ class BookRepositoryImpl @Inject constructor(
 ) : BookRepository {
     override suspend fun bookRide(bookParams: BookParams): Result<Book> {
         return try {
-            val result =  bookService.bookRide(bookParams.toBookRequest()).toBook()
+            val result = bookService.bookRide(bookParams.toBookRequest()).toBook()
             Result.success(result)
         } catch (e: Exception) {
             Result.failure(e)
@@ -27,7 +27,7 @@ class BookRepositoryImpl @Inject constructor(
         month: String
     ): Result<BookHistory> {
         return try {
-            val result =  bookService.getBooks(year = year, month = month).toBookHistory()
+            val result = bookService.getBooks(year = year, month = month).toBookHistory()
             Result.success(result)
         } catch (e: Exception) {
             Result.failure(e)

@@ -10,10 +10,11 @@ sealed interface MapScreenIntent {
     data class OnMapDragging(val latLng: LatLng) : MapScreenIntent
     data class OnMapIdle(val latLng: LatLng) : MapScreenIntent
     data object OnSelectAddress : MapScreenIntent
-    data class OnAddressFieldClick(val addressType: AddressType): MapScreenIntent
+    data class OnAddressFieldClick(val addressType: AddressType) : MapScreenIntent
     data class OnBackFromNickNameScreen(
         val addressType: AddressType,
         val nickName: String
-    ): MapScreenIntent
+    ) : MapScreenIntent
+
     data object OnBook : MapScreenIntent
 }

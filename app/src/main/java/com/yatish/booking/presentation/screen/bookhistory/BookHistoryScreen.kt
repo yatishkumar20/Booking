@@ -59,10 +59,15 @@ fun BookHistoryScreen(
             .verticalScroll(rememberScrollState())
     ) {
 
-        when(val state = uiState) {
+        when (val state = uiState) {
             is BookHistoryUiState.Loading -> Unit
-            is BookHistoryUiState.Success -> { DisplayBookingHistory(state.data) }
-            is BookHistoryUiState.Error ->  { Text(state.message) }
+            is BookHistoryUiState.Success -> {
+                DisplayBookingHistory(state.data)
+            }
+
+            is BookHistoryUiState.Error -> {
+                Text(state.message)
+            }
         }
     }
 
@@ -138,7 +143,9 @@ fun DisplayBookingHistory(data: HistoryData) {
     HorizontalDivider(Modifier.fillMaxWidth(), thickness = 6.dp, color = Color.LightGray)
 
     data.books.forEach { item ->
-        Row(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
+        Row(modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp)) {
             Column(modifier = Modifier.weight(0.1f)) {
                 Text(
                     text = "A",

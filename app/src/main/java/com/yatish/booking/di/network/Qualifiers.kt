@@ -9,3 +9,7 @@ annotation class AQIRetrofit
 @Qualifier
 @Retention(AnnotationRetention.BINARY)
 annotation class ReverseGeocoderRetrofit
+
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
+annotation class LocationHttpClient

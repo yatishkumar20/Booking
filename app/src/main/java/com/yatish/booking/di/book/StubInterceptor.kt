@@ -7,7 +7,7 @@ import okhttp3.Protocol
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 
-class StubInterceptor(private val context: Context): Interceptor {
+class StubInterceptor(private val context: Context) : Interceptor {
 
     override fun intercept(chain: Interceptor.Chain): Response {
         val url = chain.request().url.toString()
@@ -26,7 +26,7 @@ class StubInterceptor(private val context: Context): Interceptor {
 
         return Response.Builder()
             .code(responseCode)
-            .message(if(responseCode == 200) "OK" else "Errpr")
+            .message(if (responseCode == 200) "OK" else "Error")
             .request(chain.request())
             .protocol(Protocol.HTTP_1_1)
             .body(json.toResponseBody("application/json".toMediaType()))

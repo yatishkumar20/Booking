@@ -7,7 +7,7 @@ data class BookRequest(
     val b: B
 )
 
-fun BookParams.toBookRequest() : BookRequest {
+fun BookParams.toBookRequest(): BookRequest {
     return BookRequest(
         a = A(
             aqi = fromAddress.airQuality?.toInt() ?: 0,

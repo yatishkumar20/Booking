@@ -49,7 +49,10 @@ class MapViewModel @Inject constructor(
             is MapScreenIntent.OnSelectAddress -> updateAddressState()
             is MapScreenIntent.OnBook -> onBook()
             is MapScreenIntent.OnAddressFieldClick -> onAddressFieldClick(intent.addressType)
-            is MapScreenIntent.OnBackFromNickNameScreen -> updateNickName(intent.addressType, intent.nickName)
+            is MapScreenIntent.OnBackFromNickNameScreen -> updateNickName(
+                intent.addressType,
+                intent.nickName
+            )
         }
     }
 
@@ -91,22 +94,24 @@ class MapViewModel @Inject constructor(
 
     private fun updateAddressState() {
 
-       _uiState.update { state ->
-           val newAddress = Address(
-               location = state.currentLocation,
-               airQuality = state.airQuality,
-               name = state.currentAddressText
-           )
+        _uiState.update { state ->
+            val newAddress = Address(
+                location = state.currentLocation,
+                airQuality = state.airQuality,
+                name = state.currentAddressText
+            )
 
-           when {
-               state.fromAddress == Address() -> state.copy(fromAddress = newAddress)
+            when {
+                state.fromAddress == Address() -> state.copy(fromAddress = newAddress)
 
-               state.fromAddress.name != null && state.toAddress == Address() -> state.copy(toAddress = newAddress)
+                state.fromAddress.name != null && state.toAddress == Address() -> state.copy(
+                    toAddress = newAddress
+                )
 
-               else -> state
-           }
+                else -> state
+            }
 
-       }
+        }
     }
 
     private fun onLocationFetched(latLng: LatLng) {
@@ -138,7 +143,8 @@ class MapViewModel @Inject constructor(
             bookUseCase(
                 BookParams(
                     fromAddress = uiState.value.fromAddress,
-                    toAddress = uiState.value.toAddress)
+                    toAddress = uiState.value.toAddress
+                )
             ).onSuccess { book ->
                 _effect.emit(
                     MapScreenEffects.NavigateToBookScreen(
@@ -173,10 +179,11 @@ class MapViewModel @Inject constructor(
         nickName: String
     ) {
         _uiState.update { state ->
-            when(addressType) {
+            when (addressType) {
                 AddressType.FROM -> state.copy(
                     fromAddress = state.fromAddress.copy(nickName = nickName)
                 )
+
                 AddressType.TO -> state.copy(
                     toAddress = state.toAddress.copy(nickName = nickName)
                 )

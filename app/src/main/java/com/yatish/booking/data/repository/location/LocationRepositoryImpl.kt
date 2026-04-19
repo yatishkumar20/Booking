@@ -52,7 +52,9 @@ class LocationRepositoryImpl @Inject constructor(
 
     override suspend fun getAddress(latLng: LatLng): Result<GeoAddress> {
         return try {
-            val result = geocodeService.getAddress(latLng.latitude.toString(), latLng.longitude.toString()).toGeoAddress()
+            val result =
+                geocodeService.getAddress(latLng.latitude.toString(), latLng.longitude.toString())
+                    .toGeoAddress()
             Result.success(result)
         } catch (e: Exception) {
             Result.failure(e)
@@ -61,7 +63,7 @@ class LocationRepositoryImpl @Inject constructor(
 
     override suspend fun getAqi(latLng: LatLng): Result<Aqi> {
         return try {
-            val result  = aqiService.getAqi("geo:${latLng.latitude};${latLng.longitude}").toAqi()
+            val result = aqiService.getAqi("geo:${latLng.latitude};${latLng.longitude}").toAqi()
             Result.success(result)
         } catch (e: Exception) {
             Result.failure(e)

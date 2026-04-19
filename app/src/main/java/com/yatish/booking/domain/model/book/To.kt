@@ -10,4 +10,4 @@ data class To(
     val longitude: Double,
     val name: String,
     val nickName: String?,
-): Parcelable
+) : Parcelable
