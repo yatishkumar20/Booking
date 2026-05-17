@@ -1,5 +1,3 @@
-# mvldev-assignment-b5-a0-6b-dc-f6-4f-14-38-AndroidDev-Yatishkumar-Omkarappa
-
 # Booking — Cab Ride Booking App
 
 Booking is an Android application that allows users to book cab rides by selecting pickup and drop-off locations on an interactive map. The app also fetches real-time air quality information based on the user's current location, giving riders environmental context before they travel.
@@ -92,5 +90,4 @@ The `/books` and `/history` endpoint is currently backed by a **stub implementat
 ```
 ---
 
-Android test 
-https://www.notion.so/mvlchain/MVL-Android-Test-Paper-30bd814b821b80f199defaa238c66405?source=copy_link
+
